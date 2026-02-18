@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        padding: 30px 20px;
+        max-width: 400px;
+        margin: auto;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    .slideshow-container {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .slide {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .buttons {
+        margin-top: 10px;
+    }
+
+    .buttons button {
+        background: white;
+        color: #ff4d6d;
+        border: none;
+        padding: 8px 15px;
+        margin: 5px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .main-button {
+        margin-top: 20px;
+        background: white;
+        color: #ff4d6d;
+        padding: 12px 20px;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 15px;
+        font-weight: 500;
+    }
+
+    .hearts {
+        position: fixed;
+        bottom: -10px;
+        font-size: 24px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday Charissa❤️</h1>
+
+    <div class="slideshow-container">
+        <img id="slideImage" class="slide" src="" alt="Our Memory">
+        <div class="buttons">
+            <button onclick="prevSlide()">⟵</button>
+            <button onclick="nextSlide()">⟶</button>
+        </div>
+    </div>
+
+    <p>
+        Every moment with you is my favorite memory.  
+    </p>
+
+    <button class="main-button" onclick="showMessage()">Tap for message 🎁</button>
+
+    <div class="hidden-message" id="surprise">
+        Happy Birthday, Charissa ❤️🎂
+
+
+I’m just really grateful you were born. You’ve changed my life in ways you probably don’t even realize. With you my life now feels fuller and has so much more meaning to each day. You’ve quite literally become the centre of my attention since you have entered my life and I can’t do almost anything without thinking of you 
+
+I love the little things about you the most. The way you get excited over small stuff. The way you look at me when I’m talking. The random laughs and the way you react to things, I wouldn’t trade any of it because that’s you. And I love you twin, the everyday Charissa with all your traits even the ones you consider bad.
+
+You’ve been my peace when I needed it, my motivation when I was tired and drained, my comfort when things felt heavy or unbearable. Being with you makes me want to step up in life, not just for me but for us. That’s how I know what we have is a God given gift to myself.
+
+I hope this year gives you everything you’ve been praying for. I hope you feel confident, loved, and unstoppable. And I hope you always remember you don’t have to face anything alone
+
+Thank you for loving me the way you do. Thank you for trusting me with your heart and thank you for choosing me 
+
+Happy Birthday twin. I’m proud of you. I’m grateful to God for putting a woman like you in my life. I love you, today and every day that follows ❤️❤️❤️❤️
+    </div>
+</div>
+
+<script>
+const images = [
+    "picture 1.jpeg",
+    "picture 2.jpeg",
+    "picture 3.jpeg",
+    "picture 4.jpeg",
+    "picture 5.jpeg",
+    "picture 6.jpeg",
+    "picture 7.jpeg",
+    "picture 8.jpeg",
+    "picture 9.jpeg",
+    "picture 10.jpeg",
+    "picture 11.jpeg",
+];
+
+let currentIndex = 0;
+const slideImage = document.getElementById("slideImage");
+
+function showSlide(index) {
+    slideImage.src = images[index];
+}
+
+function nextSlide() {
+    currentIndex = (currentIndex + 1) % images.length;
+    showSlide(currentIndex);
+}
+
+function prevSlide() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showSlide(currentIndex);
+}
+
+
+setInterval(nextSlide, 4000);
+
+
+showSlide(currentIndex);
+
+function showMessage() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("hearts");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.innerHTML = "❤️";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
